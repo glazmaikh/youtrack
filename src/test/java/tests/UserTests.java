@@ -1,6 +1,5 @@
 package tests;
 
-import com.github.javafaker.Faker;
 import dto.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -13,9 +12,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static tests.TestData.*;
 
 public class UserTests {
-    //параметерайзд тест на валидное создание пользователя
-    // тест на невалидные параметры для создания пользователя
-    // тест создание пользователя гость
 
     @ParameterizedTest(name = "Create valid simple user: {0}")
     @CsvFileSource(resources = {"test-data-for-users.csv"}, numLinesToSkip = 1)

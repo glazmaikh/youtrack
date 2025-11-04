@@ -2,12 +2,11 @@ package tests;
 
 import io.restassured.RestAssured;
 import io.restassured.specification.RequestSpecification;
-import org.junit.jupiter.api.BeforeAll;
 
 public class TestBase {
 
     protected static final String BASE_URL = "http://localhost:8080";
-    protected static final String AUTH_TOKEN = "perm-YWRtaW50ZXN0.NDEtMA==.Pc8JKEXm8Fd2NKCt6luBMevdikJt04";
+    protected static final String AUTH_TOKEN = "perm-YWRtaW50ZXN0.NDEtMQ==.dX4XUGekk6exWntuF1KJNPoWaWFzvO";
 
     private static RequestSpecification requestSpec;
 

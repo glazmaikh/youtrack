@@ -35,6 +35,7 @@ public class ApiHelper extends TestBase {
                 .body(requestBody)
                 .post("/hub/api/rest/users?fields=id,login,name,email")
                 .asString();
+
         return objectMapper.readValue(response, User.class);
     }
 
@@ -50,6 +51,8 @@ public class ApiHelper extends TestBase {
         return objectMapper.readValue(response, User.class);
     }
 
+    // почему то не возвращаются в респонсе параметры ?fields=idReadable,summary,description,project(name)
+    // в постмане все ок с этим же запросом
     public static Issue createIssue(String summary, String description, String projectId) {
         String requestBody = String.format(
                 "{ \"summary\": \"%s\", \"description\": \"%s\", \"project\": { \"id\": \"%s\" } }",
@@ -58,7 +61,7 @@ public class ApiHelper extends TestBase {
 
         String response = getRequestSpec()
                 .body(requestBody)
-                .post("/issues?fields=idReadable,summary,project(name)")
+                .post("/api/issues?fields=idReadable,summary,description,project(name)")
                 .asString();
 
         return objectMapper.readValue(response, Issue.class);
@@ -97,9 +100,9 @@ public class ApiHelper extends TestBase {
         });
     }
 
-    public static User getUserFromHub() {
+    public static List<User> getUserFromHub() {
         String response = getRequestSpec().get("/hub/api/rest/users?fields=id").asString();
-        return objectMapper.readValue(response, User.class);
+        return objectMapper.readValue(response, new TypeReference<>(){});
     }
 
     public static User getUserFromHubByName(String name) {
@@ -123,7 +126,7 @@ public class ApiHelper extends TestBase {
     }
 
     public static User waitForUserToAppear(String login, int maxAttempts) {
-        for (int i = 0; i < maxAttempts; i++) {
+      for (int i = 0; i < maxAttempts; i++) {
             List<User> users = getUsers();
             User found = users.stream()
                     .filter(u -> login.equals(u.getLogin()))

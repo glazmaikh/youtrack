@@ -20,18 +20,17 @@ import static tests.TestData.getProjectName;
 
 public class ProjectTests {
 
-    private static User targetUser;
+    private static User targetUserLogin;
 
     @BeforeAll
     public static void setUp() {
-        User user = createUser(getLogin(), getPassword(), getEmail());
-        targetUser = waitForUserToAppear(user.getLogin(), 20);
+        targetUserLogin = waitForUserToAppear(createUser(getLogin(), getPassword(), getEmail()).getLogin(), 20);
     }
 
 //    @AfterAll
 //    public static void down() {
 //        deleteUser(
-//                getUserFromHub().getId(),
+//                getUserFromHub().get(0).getId(),
 //                getUserFromHubByName(targetUser.getName()).getId()
 //        );
 //    }
@@ -41,7 +40,7 @@ public class ProjectTests {
     @ParameterizedTest(name = "Create valid simple project: {0}")
     @CsvFileSource(resources = {"test-data-for-project.csv"}, numLinesToSkip = 1)
     void createValidSimpleProjectTest(String projectName, String projectShortName) {
-        Project project = createProject(projectName, projectShortName, targetUser.getId());
+        Project project = createProject(projectName, projectShortName, targetUserLogin.getId());
 
         assertNotNull(project.getId(), "Project was not created");
         assertEquals("Project", project.getType(), "Project type does not match");
@@ -56,7 +55,7 @@ public class ProjectTests {
     void tryToCreateProjectWithInvalidParamsTest(String projectName, String projectShortName) {
         String requestBody = String.format(
                 "{ \"name\": \"%s\", \"shortName\": \"%s\", \"leader\": { \"id\": \"%s\" } }",
-                projectName, projectShortName, targetUser.getId());
+                projectName, projectShortName, targetUserLogin.getId());
 
         getRequestSpec()
                 .body(requestBody)
@@ -106,7 +105,9 @@ public class ProjectTests {
 
     @Test
     void tryToCreateProjectWithAdminBannedUserTest() {
-        User bannedUserLogin = createUser(getLogin(), getPassword(), getEmail(), true);
+        String login = getLogin();
+
+        User bannedUserLogin = createUser(login, getPassword(), getEmail(), true);
         User targetBannedUser = waitForUserToAppear(bannedUserLogin.getLogin(), 20);
 
         String projectName = getProjectName() + "313131313";

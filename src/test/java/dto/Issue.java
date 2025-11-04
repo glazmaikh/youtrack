@@ -1,7 +1,11 @@
 package dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Issue {
     private String id;
     private String idReadable;
@@ -12,6 +16,8 @@ public class Issue {
     private Long created;
     private Long updated;
     private Long resolved;
+    @JsonProperty("$type")
+    private String type;
     private List<IssueAttachment> attachments;
     private List<IssueComment> comments;
     private Integer commentsCount;
@@ -57,7 +63,11 @@ public class Issue {
         return resolved;
     }
 
-    public List<IssueAttachment> getAttachments() {
+    public String getType() {
+        return type;
+    }
+
+        public List<IssueAttachment> getAttachments() {
         return attachments;
     }
 
